@@ -25,6 +25,9 @@ dist/smoke.log
 # scratch previews
 assets-src/_*.png
 
+# internal design notes — local only, keep off the public repo
+TOURNAMENT-DEMO-NOTES.md
+
 # Python
 __pycache__/
 *.pyc

@@ -1,6 +1,6 @@
 # Token DOOM
 
-Token DOOM is an experiment: I took DOOM's first episode and reskinned it so the
+Token DOOM is an experiment: I took all of DOOM 1 and reskinned it so the
 demons are security threats (rogue agents, exposed secrets, shadow AI), the guns
 are Token capabilities, everything is painted in Token's colors, and the marine's
 face is the Token logo.
@@ -10,7 +10,7 @@ read the original sprites, recolor them, stamp names on monsters and weapons, an
 pack the result for GZDoom on desktop and a PrBoom WebAssembly build in the
 browser. Free, open source. Go shoot something.
 
-**[Play Token DOOM](https://guy455.github.io/token-doom/)**
+**[Play Token DOOM](https://guyproductmanagement-lab.github.io/token-doom/)**
 
 ![Token DOOM title screen](docs/title.png?v=2)
 

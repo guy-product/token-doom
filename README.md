@@ -1,11 +1,14 @@
 # Token DOOM
 
-Rip and tear through your threat model.
+Token DOOM is an experiment: I took DOOM's first episode and reskinned it so the
+demons are security threats (rogue agents, exposed secrets, shadow AI), the guns
+are Token capabilities, everything is painted in Token's colors, and the marine's
+face is the Token logo.
 
-Token DOOM is DOOM's first episode reskinned: the demons are security threats
-(rogue agents, exposed secrets, shadow AI), the guns are renamed, the whole place
-is painted green, and the marine's face is a logo slowly losing its mind. Free,
-open source, runs in your browser. Go shoot something.
+I built it in one day, June 23, 2026, going from v0.1 to v1.0. Python scripts
+read the original sprites, recolor them, stamp names on monsters and weapons, and
+pack the result for GZDoom on desktop and a PrBoom WebAssembly build in the
+browser. Free, open source. Go shoot something.
 
 **[Play Token DOOM](https://guy455.github.io/token-doom/)**
 

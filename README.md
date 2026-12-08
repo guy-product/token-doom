@@ -69,10 +69,10 @@ Bring your own Doom: drop a `doom.wad` (from a full copy of Doom on Steam or GOG
 or the free [freedoom1.wad](https://freedoom.github.io)) into the folder, then run
 the launcher.
 
-- Windows → [token-doom-windows.zip](https://github.com/guy455/token-doom/releases/latest/download/token-doom-windows.zip) → add `doom.wad`, run `Play.bat`
-- macOS (Apple Silicon + Intel) → [token-doom-macos.zip](https://github.com/guy455/token-doom/releases/latest/download/token-doom-macos.zip) → add `doom.wad`, run `Play.command`
+- Windows → [token-doom-windows.zip](https://github.com/guyproductmanagement-lab/token-doom/releases/latest/download/token-doom-windows.zip) → add `doom.wad`, run `Play.bat`
+- macOS (Apple Silicon + Intel) → [token-doom-macos.zip](https://github.com/guyproductmanagement-lab/token-doom/releases/latest/download/token-doom-macos.zip) → add `doom.wad`, run `Play.command`
 
-Latest builds are on the [releases page](https://github.com/guy455/token-doom/releases/latest).
+Latest builds are on the [releases page](https://github.com/guyproductmanagement-lab/token-doom/releases/latest).
 
 ## Credits and legal
 

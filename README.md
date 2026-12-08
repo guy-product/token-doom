@@ -1,6 +1,6 @@
 # Token DOOM
 
-Token DOOM is an experiment: I took all of DOOM 1 and reskinned it so the
+Token DOOM is an experiment: I took DOOM's first episode and reskinned it so the
 demons are security threats (rogue agents, exposed secrets, shadow AI), the guns
 are Token capabilities, everything is painted in Token's colors, and the marine's
 face is the Token logo.

@@ -8,7 +8,7 @@ face is the Token logo.
 I built it in one day, June 23, 2026, going from v0.1 to v1.0. Python scripts
 read the original sprites, recolor them, stamp names on monsters and weapons, and
 pack the result for GZDoom on desktop and a PrBoom WebAssembly build in the
-browser. Free, open source. Go shoot something.
+browser. Free. Go shoot something.
 
 **[Play Token DOOM](https://guyproductmanagement-lab.github.io/token-doom/)**
 
@@ -71,8 +71,6 @@ the launcher.
 
 - Windows → [token-doom-windows.zip](https://github.com/guyproductmanagement-lab/token-doom/releases/latest/download/token-doom-windows.zip) → add `doom.wad`, run `Play.bat`
 - macOS (Apple Silicon + Intel) → [token-doom-macos.zip](https://github.com/guyproductmanagement-lab/token-doom/releases/latest/download/token-doom-macos.zip) → add `doom.wad`, run `Play.command`
-
-Latest builds are on the [releases page](https://github.com/guyproductmanagement-lab/token-doom/releases/latest).
 
 ## Credits and legal
 

@@ -1,7 +1,6 @@
 # Token DOOM - web build (SDL engine: mouse + sound)
 
-The live page. GitHub Pages serves this folder as is. Second browser build,
-using a different engine than `../web/`. This one has analog mouse-look and audio.
+The live page. GitHub Pages serves this folder as is. Analog mouse-look and audio.
 
 ## Run locally
 
@@ -21,8 +20,8 @@ Esc menu. Sound is on. F1 in-game shows the full key list.
 - `index.html` reproduces Dwasm's `Module` wiring (pointer lock, console toggle,
   resize) but replaces the file-picker UI with a Token splash that auto-loads one
   merged IWAD into Emscripten MEMFS and boots PrBoom with `-iwad token-doom.wad`.
-- `token-doom.wad` here is the merged IWAD (shareware E1 + our overrides), the
-  same artifact as `../web/assets/token-doom-web.wad`. We don't overlay a PWAD:
+- `token-doom.wad` here is the merged IWAD (shareware E1 + our overrides). We
+  don't overlay a PWAD:
   the mirror-split sprites would collide with the shareware IWAD's combined
   rotation lumps (PrBoom rejects two lumps per rotation), so the combined lumps
   are dropped inside the merged IWAD. PrBoom still reads the IWAD's DEHACKED lump,
@@ -41,17 +40,3 @@ MODE=merge IWAD_PATH=path/to/doom1.wad \
 
 `doom1.wad` is the source shareware IWAD, used only as the merge input (the page
 does not fetch it, and it stays out of git).
-
-## vs the other build (`../web/`)
-
-| | `../web/` (doom.wasm) | this (`docs/`, Dwasm) |
-|---|---|---|
-| Mouse | faked turn via key taps | real analog turning |
-| Sound | none | yes |
-| WAD | single merged IWAD | single merged IWAD |
-| DEHACKED renames | ignored | applied |
-| Engine size | ~4.5 MB | ~3 MB (wasm+data) |
-| Headers | none | none |
-
-This build is the better player experience. The doom.wasm build is kept as a
-lighter fallback.

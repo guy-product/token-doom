@@ -96,7 +96,7 @@
       const splashElement = document.getElementById("splash");
       const playButton = document.getElementById("play");
 
-      let userFileDict = {}; // filename -> [type, Uint8Array]; type 'i' iwad, 'p' pwad, 'd' deh
+      let userFileDict = {}; // filename -> Uint8Array, written into MEMFS at startup
 
       function _printText(text) {
         outputElement.value += text + "\n";
@@ -134,7 +134,7 @@
         monitorRunDependencies: function () {},
         onRuntimeInitialized: function () {
           for (let userFilename in userFileDict) {
-            const userFileData = userFileDict[userFilename][1];
+            const userFileData = userFileDict[userFilename];
             const userFileSize = userFileData.length;
             const fd = FS.open("/" + userFilename, "w");
             FS.write(fd, userFileData, 0, userFileSize, 0);
@@ -193,19 +193,7 @@
 
       function startGame() {
         window.scrollTo(0, 0);
-        let args = [];
-        let iwad = null;
-        const pwads = [];
-        const dehs = [];
-        for (let f in userFileDict) {
-          const t = userFileDict[f][0];
-          if (t === "i") iwad = f;
-          else if (t === "p") pwads.push(f);
-          else if (t === "d") dehs.push(f);
-        }
-        if (iwad) args = args.concat(["-iwad", iwad]);
-        if (pwads.length) args = args.concat(["-file"]).concat(pwads);
-        if (dehs.length) args = args.concat(["-deh"]).concat(dehs);
+        let args = ["-iwad", "token-doom.wad"];
         if (window.location.search.length > 1)
           args = args.concat(window.location.search.substr(1).split("&"));
         console.info("Token DOOM startup args:", args.toString());
@@ -223,12 +211,8 @@
       (async function () {
         try {
           Module.setStatus("downloading game.");
-          // One merged IWAD (shareware E1 + our overrides). Not a PWAD overlay:
-          // our mirror-split sprites would collide with the shareware IWAD's
-          // combined rotation lumps (PrBoom rejects two lumps per rotation), so
-          // the combined lumps are dropped inside the merged IWAD instead.
           const iw = await fetch("token-doom.wad").then((r) => r.arrayBuffer());
-          userFileDict["token-doom.wad"] = ["i", new Uint8Array(iw)];
+          userFileDict["token-doom.wad"] = new Uint8Array(iw);
           playButton.disabled = false;
           playButton.textContent = "play";
           Module.setStatus("");

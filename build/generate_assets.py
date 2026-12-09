@@ -1,11 +1,11 @@
 """Token DOOM asset generator.
 
-Reads sprites from the user's doom.wad, recolors them to the Token brand
+Reads sprites from the doom.wad named by DOOM_WAD, recolors them to the Token brand
 palette, bakes name labels onto monsters and weapons, generates text-box
 powerup sprites and a cracked Token-logo player face, and writes everything
 into src/ ready to be zipped into a PK3.
 
-Run:  python build/generate_assets.py
+Run:  DOOM_WAD=path/to/doom.wad python build/generate_assets.py
 """
 import io
 import os
@@ -21,7 +21,7 @@ import palette as pal
 # ---- paths ----------------------------------------------------------------
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-WAD_PATH = r"D:\Downloads\doom.wad"
+WAD_PATH = os.environ.get("DOOM_WAD")
 SRC = os.path.join(ROOT, "src")
 SPRITES = os.path.join(SRC, "sprites")
 GRAPHICS = os.path.join(SRC, "graphics")
@@ -565,6 +565,8 @@ def clean_outputs():
 
 
 def main():
+    if not WAD_PATH:
+        raise SystemExit("Set DOOM_WAD to the path of your doom.wad.")
     print("Loading WAD:", WAD_PATH)
     wad = wadlib.WAD(WAD_PATH)
     rmap = pal.remap_base(wadlib.base_palette(wad))

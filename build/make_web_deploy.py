@@ -2,7 +2,7 @@
 
 GitHub Pages serves docs/ directly. For any other static host (S3, an internal
 web server, Cloudflare/Vercel, etc.), this copies only the files the page loads
-into dist/web-deploy/, leaving out the README screenshots and this README.
+into dist/web-deploy/, leaving out the README screenshots and docs/README.md.
 
 Run after the docs/ WAD is rebuilt:  python build/make_web_deploy.py
 """

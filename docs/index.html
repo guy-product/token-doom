@@ -4,12 +4,7 @@
 
   Engine: GMH-Code/Dwasm (https://github.com/GMH-Code/Dwasm), a prebuilt
   PrBoom+/PrBoomX WebAssembly build (SDL2). Single-threaded, no COOP/COEP needed.
-  It loads a custom IWAD + PWAD at runtime via Emscripten MEMFS.
-
-  We auto-load the freely redistributable shareware doom1.wad as the IWAD and
-  token-doom.wad (our recolor + relabel mod) as a PWAD overlay. PrBoom is a Boom
-  engine, so the PWAD works as an overlay (no merge needed) and the DEHACKED lump
-  is read, so pickup-message renames apply too.
+  It loads token-doom.wad (see README.md) at runtime via Emscripten MEMFS.
 
   The Module wiring (pointer lock, console toggle, resize, print) is reproduced
   from Dwasm's reference page so mouse + audio behave as upstream intends.

@@ -1,7 +1,7 @@
 # Token DOOM - web build (SDL engine: mouse + sound)
 
-Second browser build, using a different engine than `../web/`. This one has
-analog mouse-look and audio.
+The live page. GitHub Pages serves this folder as is. Second browser build,
+using a different engine than `../web/`. This one has analog mouse-look and audio.
 
 ## Run locally
 
@@ -35,17 +35,16 @@ dwasm.m-h.org.uk. `index.data` bundles PrBoom's helper `prboomx.wad`.
 
 ```
 python build/make_wad.py                           # dist/token-doom.wad (vanilla PWAD)
-MODE=merge IWAD_PATH=web-sdl/doom1.wad \
-  OUT_WAD=web/assets/token-doom-web.wad python build/make_wad.py
-cp web/assets/token-doom-web.wad web-sdl/token-doom.wad
+MODE=merge IWAD_PATH=path/to/doom1.wad \
+  OUT_WAD=docs/token-doom.wad python build/make_wad.py
 ```
 
-`web-sdl/doom1.wad` is the source shareware IWAD, kept only as the merge input
-(the page does not fetch it).
+`doom1.wad` is the source shareware IWAD, used only as the merge input (the page
+does not fetch it, and it stays out of git).
 
 ## vs the other build (`../web/`)
 
-| | `../web/` (doom.wasm) | this (`web-sdl/`, Dwasm) |
+| | `../web/` (doom.wasm) | this (`docs/`, Dwasm) |
 |---|---|---|
 | Mouse | faked turn via key taps | real analog turning |
 | Sound | none | yes |

@@ -1,8 +1,8 @@
-"""Pack src/ (PNG sprites + graphics, PLAYPAL, LANGUAGE) into a vanilla PWAD.
+"""Pack src/ (PNG sprites + graphics, PLAYPAL, LANGUAGE) into a vanilla WAD.
 
-GZDoom eats the PK3 directly, but browser Doom engines (Chocolate / doomgeneric
-class) are vanilla: they need a real WAD with Doom-format picture lumps, a raw
-PLAYPAL, and a DEHACKED text lump instead of the ZDoom LANGUAGE lump.
+GZDoom eats the PK3 directly. The browser page runs Dwasm (PrBoom+), which needs
+a real WAD with Doom-format picture lumps, a raw PLAYPAL, and a DEHACKED text
+lump instead of the ZDoom LANGUAGE lump.
 
 This reuses the same src/ the PK3 build produces. It:
   - reads each PNG's grAb offset chunk (left/top offset),
@@ -10,9 +10,11 @@ This reuses the same src/ the PK3 build produces. It:
   - encodes Doom picture lumps (posts, with transparency from alpha),
   - wraps sprites in S_START/S_END markers,
   - converts LANGUAGE -> a BEX [STRINGS] DEHACKED lump,
-  - writes dist/token-doom.wad.
+  - writes dist/token-doom.wad (a PWAD), or with MODE=merge folds it into the
+    shareware IWAD at IWAD_PATH to make the merged IWAD the page loads.
 
 Run: python build/make_wad.py
+     MODE=merge IWAD_PATH=path/to/doom1.wad OUT_WAD=docs/token-doom.wad python build/make_wad.py
 """
 import os
 import re
@@ -152,6 +154,8 @@ def write_wad(lumps, path, magic=b"PWAD"):
 
 
 def main():
+    if os.environ.get("MODE") == "merge" and not os.environ.get("IWAD_PATH"):
+        raise SystemExit("MODE=merge needs IWAD_PATH set to the shareware doom1.wad.")
     pal = load_palette()
     q = Quantizer(pal)
     lumps = []
@@ -203,13 +207,14 @@ def main():
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
     if os.environ.get("MODE") == "merge":
-        # The browser engine (doom.wasm v0.1.0) traps on a second injected WAD,
-        # so instead of shipping a PWAD we fold our overrides into one combined
-        # IWAD: copy every shareware lump, swap data in place for the names we
-        # replace, and append DEHACKED. Names absent from shareware (registered-
-        # only monsters that never spawn in Episode 1) are skipped.
+        # A PWAD overlay would collide with the shareware IWAD's combined
+        # rotation lumps (PrBoom rejects two lumps per rotation), so we fold our
+        # overrides into one combined IWAD: copy every shareware lump, swap data
+        # in place for the names we replace, and append DEHACKED. Names absent
+        # from shareware (registered-only monsters that never spawn in Episode 1)
+        # are skipped.
         import wadlib
-        iwad_path = os.environ.get("IWAD_PATH", os.path.join(ROOT, "web", "assets", "doom1.wad"))
+        iwad_path = os.environ["IWAD_PATH"]
         iw = wadlib.WAD(iwad_path)
         overrides = {name: data for (name, data) in lumps if data}
 

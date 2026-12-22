@@ -4,9 +4,10 @@ $ErrorActionPreference = "Stop"
 $proj = (Resolve-Path "$PSScriptRoot\..").Path
 $dist = Join-Path $proj "dist"
 $tools = Join-Path $proj "tools"
-# The download bundles ship the engine + the Token mod only - NO Doom game data.
+# The download bundles ship the engine + the Token mod: no Doom levels or sounds.
+# The mod's PK3 does hold recolored sprites, status bar art and a palette derived
+# from id's art, taken from the doom.wad that generate_assets.py read.
 # The player drops their own doom.wad into the folder (see the bundled README).
-# That keeps the downloads free of bundled game files.
 $pk3 = Join-Path $dist "token-doom.pk3"
 $macZip = Join-Path $tools "gzdoom-macos.zip"
 Add-Type -AssemblyName System.IO.Compression

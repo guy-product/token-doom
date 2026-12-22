@@ -76,6 +76,8 @@ the launcher.
 
 Built on [GZDoom](https://zdoom.org) for desktop and [Dwasm](https://github.com/GMH-Code/Dwasm),
 a PrBoom WebAssembly build, for the browser, both GPL. The browser version runs on id
-Software's freely redistributable Doom shareware; the desktop builds ship no game
-data, so you bring your own. "Token" and its logo belong to Token Security.
+Software's freely redistributable Doom shareware; the desktop builds hold no
+levels or sounds, so you bring your own `doom.wad`, but they do hold recolored
+sprites and status bar art derived from id's art. "Token" and its logo belong to
+Token Security.
 Everything I built here is open source. Issues and pull requests welcome.

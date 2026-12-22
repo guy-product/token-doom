@@ -46,3 +46,5 @@ STSTR_DQDOFF = "ENZO MODE OFF";
 // idkfa / all weapons + ammo + keys
 STSTR_KFAADDED = "FULL INVENTORY";
 STSTR_FAADDED = "FULL INVENTORY";
+// idclev## / level warp
+STSTR_CLEV = "CHANGE ENVIRONMENT";

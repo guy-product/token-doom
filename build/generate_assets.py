@@ -82,14 +82,21 @@ WHITE = (245, 244, 234, 255)   # #f5f4ea (brand off-white)
 BLACK = (14, 25, 20, 255)      # #0e1914 (brand near-black)
 
 # ---- fonts ----------------------------------------------------------------
-FONT_PATHS = [r"C:\Windows\Fonts\arialbd.ttf", r"C:\Windows\Fonts\arial.ttf"]
+FONT_PATHS = [r"C:\Windows\Fonts\arialbd.ttf", r"C:\Windows\Fonts\arial.ttf",
+              "/System/Library/Fonts/Supplemental/Arial Bold.ttf"]
+
+_WARNED = False
 
 
 def load_font(size):
     for p in FONT_PATHS:
         if os.path.exists(p):
             return ImageFont.truetype(p, size)
-    return ImageFont.load_default()
+    global _WARNED
+    if not _WARNED:
+        _WARNED = True
+        print("  warning: Arial not found, using Pillow's default font; labels will look different")
+    return ImageFont.load_default(size)
 
 
 def text_wh(text, font):

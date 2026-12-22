@@ -13,7 +13,8 @@ This reuses the same src/ the PK3 build produces. It:
   - writes dist/token-doom.wad (a PWAD), or with MODE=merge folds it into the
     shareware IWAD at IWAD_PATH to make the merged IWAD the page loads.
 
-Run: python build/make_wad.py
+Run after generate_assets.py:
+     python build/make_wad.py
      MODE=merge IWAD_PATH=path/to/doom1.wad OUT_WAD=docs/token-doom.wad python build/make_wad.py
 """
 import os
@@ -204,7 +205,7 @@ def main():
         lumps.append(("S_END", b""))
     print(f"  sprites: {n} lumps")
 
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
 
     if os.environ.get("MODE") == "merge":
         # A PWAD overlay would collide with the shareware IWAD's combined

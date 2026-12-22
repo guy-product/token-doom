@@ -50,7 +50,7 @@ More access, more danger.
 
 ## Controls
 
-Mouse to aim, WASD to move, click to fire, right-click to open doors, 1-7 to
+Mouse to aim, WASD to move, click to fire, Space to open doors, 1-7 to
 switch weapons, Esc for the menu.
 
 ## Cheat codes

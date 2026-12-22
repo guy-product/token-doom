@@ -82,7 +82,7 @@
   <body>
     <div id="splash">
       <h1>TOKEN DOOM</h1>
-      <p>Plays in your browser. Mouse turns, click fires, WASD moves, right-click uses, 1-7 weapons, Esc for the menu. Sound on.</p>
+      <p>Plays in your browser. Mouse turns, click fires, WASD moves, Space opens doors, 1-7 weapons, Esc for the menu. Sound on.</p>
       <button id="play" disabled>loading.</button>
       <div id="status"></div>
     </div>
@@ -211,7 +211,10 @@
       (async function () {
         try {
           Module.setStatus("downloading game.");
-          const iw = await fetch("token-doom.wad").then((r) => r.arrayBuffer());
+          const iw = await fetch("token-doom.wad").then((r) => {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.arrayBuffer();
+          });
           userFileDict["token-doom.wad"] = new Uint8Array(iw);
           playButton.disabled = false;
           playButton.textContent = "play";

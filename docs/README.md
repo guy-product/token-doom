@@ -9,7 +9,7 @@ python -m http.server 8753 --directory .
 # open http://127.0.0.1:8753/
 ```
 
-Click Play. Mouse turns, click fires, right-click uses, WASD moves, 1-7 weapons,
+Click Play. Mouse turns, click fires, Space opens doors, WASD moves, 1-7 weapons,
 Esc menu. Sound is on. F1 in-game shows the full key list.
 
 ## How it works
@@ -33,6 +33,7 @@ dwasm.m-h.org.uk. `index.data` bundles PrBoom's helper `prboomx.wad`.
 ## Rebuild the WAD
 
 ```
+DOOM_WAD=path/to/doom.wad python build/generate_assets.py   # src/ art, needed first
 python build/make_wad.py                           # dist/token-doom.wad (vanilla PWAD)
 MODE=merge IWAD_PATH=path/to/doom1.wad \
   OUT_WAD=docs/token-doom.wad python build/make_wad.py

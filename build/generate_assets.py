@@ -61,7 +61,7 @@ WEAPON_PICKUPS = {
     "BFUG": "Enzo",
 }
 # Powerup item sprites -> (label, background brand color index)
-# (sprite name uses frame A rotation 0 for items)
+# (sprite name uses frame A rotation 0 for items; ITEM_FRAMES adds the rest)
 POWERUPS = {
     "BON1A0": ("Discovery cycle", pal.hex_rgb("#cff851")),   # health bonus
     "BON2A0": ("Ownership point", pal.hex_rgb("#809cff")),   # armor bonus
@@ -77,6 +77,9 @@ POWERUPS = {
     "CELPA0": ("MCP tokens", pal.hex_rgb("#17d079")),        # cell pack (BFG ammo)
     "BPAKA0": ("Coverage backpack", pal.hex_rgb("#3cc982")), # backpack
 }
+# Items the engine animates: every frame needs the label, or it flickers.
+ITEM_FRAMES = {"BON1": "ABCD", "BON2": "ABCD", "SOUL": "ABCD", "MEGA": "ABCD",
+               "ARM1": "AB", "ARM2": "AB"}
 
 WHITE = (245, 244, 234, 255)   # #f5f4ea (brand off-white)
 BLACK = (14, 25, 20, 255)      # #0e1914 (brand near-black)
@@ -140,7 +143,8 @@ def bake_label(img, leftoff, topoff, text, bar_h=11, font_size=10, clear=False):
     canvas.paste(img, (pad, 0))
     d = ImageDraw.Draw(canvas)
     tx = (new_w - tw) // 2
-    ty = h + (bar_h - th) // 2 - 1
+    font_top = d.textbbox((0, 0), text, font=font)[1]  # gap the font leaves above the text
+    ty = h + (bar_h - th) // 2 - 1 - font_top
     if clear:
         d.text((tx, ty), text, fill=WHITE, font=font, stroke_width=1, stroke_fill=BLACK)
     else:
@@ -257,8 +261,9 @@ def build_powerups():
         d = ImageDraw.Draw(img)
         d.text((3, 2), label, fill=WHITE, font=font, stroke_width=1, stroke_fill=BLACK)
         # item offset: centered horizontally, origin at bottom (sits on floor)
-        save_sprite(img, name, SPRITES, w // 2, h)
-        n += 1
+        for frame in ITEM_FRAMES.get(name[:4], "A"):
+            save_sprite(img, name[:4] + frame + "0", SPRITES, w // 2, h)
+            n += 1
     return n
 
 

@@ -1,6 +1,6 @@
 # Changelog
 
-Live: https://guyproductmanagement-lab.github.io/token-doom/
+Live: https://guy-product.github.io/token-doom/
 
 ## v1.0
 

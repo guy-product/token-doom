@@ -10,7 +10,7 @@ read the original sprites, recolor them, stamp names on monsters and weapons, an
 pack the result for GZDoom on desktop and a PrBoom WebAssembly build in the
 browser. Free. Go shoot something.
 
-**[Play Token DOOM](https://guyproductmanagement-lab.github.io/token-doom/)**
+**[Play Token DOOM](https://guy-product.github.io/token-doom/)**
 
 ![Token DOOM title screen](docs/title.png?v=2)
 
@@ -69,8 +69,8 @@ Bring your own Doom: drop a `doom.wad` (from a full copy of Doom on Steam or GOG
 or the free [freedoom1.wad](https://freedoom.github.io)) into the folder, then run
 the launcher.
 
-- Windows → [token-doom-windows.zip](https://github.com/guyproductmanagement-lab/token-doom/releases/latest/download/token-doom-windows.zip) → add `doom.wad`, run `Play.bat`
-- macOS (Apple Silicon + Intel) → [token-doom-macos.zip](https://github.com/guyproductmanagement-lab/token-doom/releases/latest/download/token-doom-macos.zip) → add `doom.wad`, run `Play.command`
+- Windows → [token-doom-windows.zip](https://github.com/guy-product/token-doom/releases/latest/download/token-doom-windows.zip) → add `doom.wad`, run `Play.bat`
+- macOS (Apple Silicon + Intel) → [token-doom-macos.zip](https://github.com/guy-product/token-doom/releases/latest/download/token-doom-macos.zip) → add `doom.wad`, run `Play.command`
 
 ## Credits and legal
 

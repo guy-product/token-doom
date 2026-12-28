@@ -5,11 +5,6 @@ first episode into a fun game. I reskinned it so the demons are security threats
 are Token capabilities, everything is painted in Token's colors, and the marine's
 face is the Token logo.
 
-I built it in one day, June 23, 2026, going from v0.1 to v1.0. Python scripts
-read the original sprites, recolor them, stamp names on monsters and weapons, and
-pack the result for GZDoom on desktop and a PrBoom WebAssembly build in the
-browser. Free. Go shoot something.
-
 **[Play Token DOOM](https://guy-product.github.io/token-doom/)**
 
 ![Token DOOM title screen](docs/title.png?v=2)
